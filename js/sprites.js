@@ -44,6 +44,7 @@ function sprite(id,x,y,w,flip=false,fade=false,ctx=g){
   entry={pic,anchor:Math.round(tree?(root-sx)*scale:pic.width/2)}
   sprites.set(key,entry)
  }
+ if(id>=3&&id<=6)entry=walkFrame(id,entry)
  ctx.save()
  ctx.translate(Math.round(x),Math.round(y))
  if(flip)ctx.scale(-1,1)

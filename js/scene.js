@@ -1,4 +1,3 @@
-let face=3,left=false
 function scene(time,dx,dy,dt){
  const X=x=>Math.round(288+(x-s.x)*16),Y=y=>Math.round(152+(y-s.y)*16),objects=[],lights=[]
  let add=(id,x,y,w,flip=false)=>{objects.push({id,x,y,w,flip})}
@@ -19,11 +18,8 @@ function scene(time,dx,dy,dt){
  else if(t==='花盆'){rect(a+3,b+8,11,8,brown);add(7,a+8,b+11,17)}
  else{rect(a,b,16,16,t==='苗'?'#985c30':'#603c2a');rect(a+3,b+4,6,4,'#82b63b');rect(a+8,b+1,6,6,'#436b21');if(Date.now()>=t){rect(a+3,b+6,11,8,'#f0861e');rect(a+5,b+6,3,6,'#ffc048')}}
  }
- if(dx||dy){face=dx?4:dy<0?5:3;left=dx<0}
- let d=Math.hypot(cat[0]-s.x,cat[1]-s.y)
- if(d>2){cat[0]+=(s.x-cat[0])*dt*3;cat[1]+=(s.y-cat[1])*dt*3}
- add(6,X(cat[0]),Y(cat[1]),20,cat[0]<s.x)
- add(face,288,152-((dx||dy)?Math.abs(Math.sin(time*.016))*2:0),22,left)
+ add(6,X(kitten.x),Y(kitten.y),20,kitten.moving?kitten.left:!kitten.left)
+ add(walker.face,288,152,22,walker.left)
  project(objects,clip,time,bridges)
  objects.sort((a,b)=>a.y-b.y)
  for(let o of objects)sprite(o.id,o.x,o.y,o.w,o.flip,(o.id===0||o.id>=9)&&o.y>152&&o.y<152+o.w&&Math.abs(o.x-288)<o.w*.48)
