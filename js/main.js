@@ -1,6 +1,7 @@
 let last=0
 function frame(time){
  requestAnimationFrame(frame)
+ if(!playing)return
  let dt=Math.min(.06,(time-last)/1000);if(dt<.025)return;tickSky(Math.min(.25,(time-last)/1000));last=time
  let dx=(keys.d||keys.arrowright||0)-(keys.a||keys.arrowleft||0),dy=(keys.s||keys.arrowdown||0)-(keys.w||keys.arrowup||0),speed=dt*6/(Math.hypot(dx,dy)||1)
  const oldX=s.x,oldY=s.y

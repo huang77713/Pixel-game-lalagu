@@ -16,7 +16,7 @@ refreshCalendar()
 $('bar').children[1].ondblclick=()=>showBook(currentSeason())
 $('book').onclose=()=>Object.keys(keys).forEach(k=>keys[k]=false)
 onkeydown=e=>{
- if($('book').open)return
+ if(!playing||$('book').open)return
  if(previewSeason!==null){if(e.key==='Escape')$('return').click();return}
  let k=e.key.toLowerCase();keys[k]=true;if(k.startsWith('arrow'))e.preventDefault();if(k==='m'&&!e.repeat)map=!map}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>Object.keys(keys).forEach(k=>keys[k]=false)

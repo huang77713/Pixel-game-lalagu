@@ -25,3 +25,17 @@ body>div:first-child{padding:12px;letter-spacing:2px}
 #status{color:#ffdc91;font-size:13px}
 #book #look{color:#293e32;margin-top:5px}
 body:has(#return:not([hidden])) #bar{pointer-events:none;opacity:.5}
+#titleScreen{width:100vw;height:100dvh;max-width:none;max-height:none;border:none;padding:0;overflow:auto;background:#233f30 url('assets/title/morning.webp') center/cover;color:#ffefb5}
+#titleScreen[open]{display:grid;align-items:center}
+#titleScreen::backdrop{background:#16312a}
+body:has(#titleScreen[open]){overflow:hidden}
+#titleScreen section{padding:4vh 0 6vh;margin-left:34%;background:radial-gradient(ellipse closest-side,#142b25ad,transparent);text-shadow:0 2px 4px #14241b}
+#titleScreen small{letter-spacing:.3em;font-weight:bold}
+#titleScreen h1{font:bold clamp(48px,7.8vw,134px)/1.2 STKaiti,KaiTi,serif;letter-spacing:.08em;margin:16px 0;color:#fff5c8;text-shadow:0 4px #935326,0 7px #512e1e,0 10px 20px #132316}
+#titleScreen p{font-weight:600;line-height:1.85;color:#fff9de}
+#titleScreen button{display:block;margin:14px auto;padding:11px 30px;min-width:196px;border-radius:12px;font-weight:bold;letter-spacing:.15em;border:2px solid #ffdf92;box-shadow:0 4px #583623;background:#214536}
+#titleScreen #enter{background:#ffdc89;color:#573723;font-size:18px}
+#titleScreen button:hover{filter:brightness(1.12);transform:translateY(-2px)}
+#titleScreen button:focus:not(:focus-visible){outline:none}
+#guide{background:#152e27e6;width:fit-content;margin:auto;padding:12px 20px;border-radius:12px}
+@media(max-aspect-ratio:1/1){#titleScreen section{margin:0}#titleScreen{background-position:35% center}}
