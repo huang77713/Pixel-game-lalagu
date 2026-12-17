@@ -7,8 +7,7 @@ function frame(time){
  const oldX=s.x,oldY=s.y
  if(!map&&!$('book').open&&previewSeason===null&&(dx||dy)){if(open(Math.floor(s.x+dx*speed),Math.floor(s.y)))s.x+=dx*speed;if(open(Math.floor(s.x),Math.floor(s.y+dy*speed)))s.y+=dy*speed;dirty=true}
  $('info').textContent=Date.now()<until?msg:'木材 '+s.wood+'　收成 '+s.crop+'　·　'+Math.floor(s.x)+' , '+Math.floor(s.y)+'　'+(map?'点击返回':'自由建造')
- if(map){rect(0,0,576,304,sea);for(let y=0;y<N;y++)for(let x=0;x<N;x++){let l=land(x,y);if(l!=='海')rect(144+x*1.5,8+y*1.5,2,2,s.tiles[x+','+y]?brown:l==='溪'?sea:l==='沙'?cream:green)}
- rect(249,145,9,6,blue);rect(142+s.x*1.5,6+s.y*1.5,5,5,'#ff521e');return}
+ if(map){islandMap();return}
  follow(oldX,oldY,dt)
  scene(time,dx,dy,dt)
 }

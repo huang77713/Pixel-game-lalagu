@@ -2,8 +2,12 @@ function scene(time,dx,dy,dt){
  const X=x=>Math.round(288+(x-s.x)*16),Y=y=>Math.round(152+(y-s.y)*16),objects=[],lights=[]
  let add=(id,x,y,w,flip=false)=>{objects.push({id,x,y,w,flip})}
  const clip=terrain(X,Y,time),bridges=[],props=[]
+ highland(X,Y,time)
  for(let y=Math.floor(s.y)-10;y<s.y+18;y++)for(let x=Math.floor(s.x)-23;x<s.x+23;x++){
  let t=tile(x,y),a=X(x),b=Y(y),n=hash(x+8,y)
+ if(cliff(x,y))continue
+ if(y<39&&t==='树'){props.push({y:b+14,pine:true,x:a+8});continue}
+ if(!t)beach(x,y,a,b,time,t)
  scatter(x,y,a,b,t,props)
  if(!t)continue
  if(t==='家'){if(x===72&&y===94){cottage(a,b+16,time,props);add(0,a,b+16,132);lights.push([a,b+16,true])}}
@@ -23,7 +27,7 @@ function scene(time,dx,dy,dt){
   if(rear)objects.push({y:b,paint:()=>railing(a,b,lamp)})
   if(front)objects.push({y:b+16,paint:()=>railing(a,b+16,false)})
  }
- for(const p of props)objects.push({y:p.y,paint:()=>detail(p.group,p.name,p.x,p.y,p.w,p.flip)})
+ for(const p of props)objects.push({y:p.y,paint:()=>p.pine?islandSprite(2,p.x,p.y,42,56):detail(p.group,p.name,p.x,p.y,p.w,p.flip)})
  objects.sort((a,b)=>a.y-b.y)
  for(let o of objects)o.paint?o.paint():sprite(o.id,o.x,o.y,o.w,o.flip,(o.id===0||o.id>=9)&&o.y>152&&o.y<152+o.w&&Math.abs(o.x-288)<o.w*.48)
  illuminate(time,lights)

@@ -31,11 +31,20 @@ function chunk(cx,cy){
    const landType=land(Math.floor(x),Math.floor(y)),r=hash(a,b)
    const fine=field(a/4,b/4),medium=field(a/19,b/17),wide=field(a/68,b/56)
    const e=edge(x,y)+(fine-.5)*.14+(medium-.5)*.25
-   const water=e<0||landType==='海'
+   const shore=coast(x-.5,y-.5)+(fine-.5)*.12
+   const water=e<0||shore>0
    if(water&&start<0)start=i
    if(start>=0&&(!water||i===127)){runs.push([start,j,i-start+(water?1:0)]);start=-1}
    if(water){
-    const depth=landType==='海'?2:-e
+    if(shore>0||e<0&&shore>-2.5){
+     const mix=Math.max(0,Math.min(1,-e))*Math.max(0,Math.min(1,(3-shore)/3))
+     const m=(shore+fine*.6+medium*.4)*(1-mix)+(4.4+fine+medium)*mix
+     const waterColor=m<1.1?'#80dfcd':m<2?'#49c8c1':m<3.4?'#21abb5':m<5?'#128eaa':m<7?'#107797':'#0b597c'
+     dot(i,j,1,1,shore<.12&&e>0?'#f2ffdb':waterColor)
+     if(r<.003)ripples.push([i,j,hash(b,a)])
+     continue
+    }
+    const depth=-e
     const k=Math.max(0,Math.min(6,Math.floor(5.5-depth*2.7+fine+medium*1.5)))
     dot(i,j,1,1,depth<.08?'#c7f1c8':river[k])
     if(r<.0028&&depth>.32)ripples.push([i,j,hash(b,a)])
@@ -45,7 +54,10 @@ function chunk(cx,cy){
    const road=Math.min(Math.hypot(Math.max(0,Math.abs(x-78)-21),y-bend),Math.hypot(x-72,Math.max(93-y,y-97,0)))
    const d=road-.8+(fine-.5)*.27+(medium-.5)*.48+(r-.5)*.17
    let color=grass[Math.floor(wide*3.6+medium*1.8+fine*1.15+r*.43)]
-   if(landType==='沙')color='#f2ce8a'
+   if(shore>-5+(medium-.5)*.6){
+    color=shore>-.6?'#d7af78':fine+medium+r*.3>1.4?'#ffe5aa':'#f2ce8a'
+    if(r<.018)color='#c39464'
+   }
    else if(d<0||d<.21&&r<.12)color=soil[Math.min(4,Math.floor(fine+medium*1.3+r*.6+Math.min(1.8,-d*2+.5)))]
    else if(r<.014)color='#c9d96c'
    if(e<.22)color=e<.11?'#425550':'#81735a'
@@ -56,7 +68,7 @@ function chunk(cx,cy){
  for(let a=cx*16-1;a<=cx*16+16;a++)for(let b=cy*16-1;b<=cy*16+16;b++){
   const u=a*8+Math.floor(hash(a,b)*8),v=b*8+Math.floor(hash(b,a)*8)
   const x=u-cx*128,y=v-cy*128,r=hash(a+81,b),e=edge(u/16,v/16)
-  if(land(Math.floor(u/16),Math.floor(v/16))==='海')continue
+  if(coast(u/16-.5,v/16-.5)>-4.7)continue
   const path=Math.abs(v/16-trail(u/16))<.88&&Math.abs(u/16-78)<22
   if(Math.abs(e)<.37&&r<.8||e<-.4&&e>-1.55&&r<.13||path&&r<.19){
    let w=path?2:e<-.4?4:3+Math.floor(r*6)

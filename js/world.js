@@ -9,6 +9,8 @@ function land(x,y){
 function tile(x,y){
  let k=x+','+y
  if(k in s.tiles)return s.tiles[k]
+ if(cliff(x,y))return cliff(x,y)
+ if(y>=26&&y<=37&&((x>=86&&x<=90)||(x>=106&&x<=110)))return ''
  if(x>=69&&x<=74&&y>=91&&y<=94)return '家'
  if(land(x,y)==='溪'&&[56,96,138].includes(y))return '木桥'
  if(land(x,y)!=='草'||Math.hypot(x-72,y-96)<4)return ''
@@ -20,11 +22,11 @@ function tile(x,y){
  let n=hash(x,y)
  return n<.044?'树':n<.14?'丛':''
 }
-function open(x,y){let t=tile(x,y);return t==='木桥'||(!['溪','海'].includes(land(x,y))&&!['树','家','围栏','灯柱','花盆'].includes(t))}
+function open(x,y){let t=tile(x,y);return t==='木桥'||(!['溪','海'].includes(land(x,y))&&!['山崖','瀑布','树','家','围栏','灯柱','花盆'].includes(t))}
 function use(x,y){
  let k=x+','+y,t=tile(x,y),m=tools[mode],v,now=Date.now()
  if(Math.hypot(x+.5-s.x,y+.5-s.y)>6)return tell('靠近一点，操作距离为 6 格')
- if(t==='家'||land(x,y)==='海')return tell('这里不能改建')
+ if(cliff(x,y)||t==='家'||land(x,y)==='海')return tell('这里不能改建')
  if(mode===0){
  if(t==='树'||t==='丛'){s.wood++;v=''}
  else if(typeof t==='number'&&now>=t){s.crop++;const name=s.planted[k]||'旧作物';s.harvest[name]=(s.harvest[name]||0)+1;m='收获'+name;v=''}
