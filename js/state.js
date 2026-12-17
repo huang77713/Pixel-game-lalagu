@@ -9,7 +9,7 @@ s.hour=s.target??s.hour??(s.night?22:11)
 s.auto=s.auto??false
 let targetHour=s.hour,darkness=0
 function tickSky(dt){
- if(s.auto){s.hour=(s.hour+dt/30)%24;targetHour=s.hour}
+ if(s.auto){s.hour=(s.hour+dt/150)%24;targetHour=s.hour}
  else{
   const diff=(targetHour-s.hour+36)%24-12
   s.hour=(s.hour+Math.sign(diff)*Math.min(Math.abs(diff),dt*5)+24)%24
