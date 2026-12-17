@@ -1,7 +1,7 @@
 let last=0,cat=[s.x-1.6,s.y+.5]
 function frame(time){
  requestAnimationFrame(frame)
- let dt=Math.min(.06,(time-last)/1000);if(dt<.025)return;last=time
+ let dt=Math.min(.06,(time-last)/1000);if(dt<.025)return;tickSky(Math.min(.25,(time-last)/1000));last=time
  let dx=(keys.d||keys.arrowright||0)-(keys.a||keys.arrowleft||0),dy=(keys.s||keys.arrowdown||0)-(keys.w||keys.arrowup||0),speed=dt*6/(Math.hypot(dx,dy)||1)
  if(!map&&(dx||dy)){if(open(Math.floor(s.x+dx*speed),Math.floor(s.y)))s.x+=dx*speed;if(open(Math.floor(s.x),Math.floor(s.y+dy*speed)))s.y+=dy*speed;dirty=true}
  $('info').textContent=Date.now()<until?msg:'木材 '+s.wood+'　收成 '+s.crop+'　·　'+Math.floor(s.x)+' , '+Math.floor(s.y)+'　'+(map?'点击返回':'自由建造')

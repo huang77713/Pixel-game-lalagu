@@ -26,7 +26,7 @@ function treeId(x,y){
 }
 // Sample each size once, keeping the trunk anchored to its collision cell.
 const sprites=new Map()
-function sprite(id,x,y,w,flip=false,fade=false){
+function sprite(id,x,y,w,flip=false,fade=false,ctx=g){
  const tree=id>=9, source=tree?trees:atlas
  if(!source.naturalWidth)return
  const size=tree?Math.round(w/4)*4:Math.round(w)
@@ -44,17 +44,11 @@ function sprite(id,x,y,w,flip=false,fade=false){
   entry={pic,anchor:Math.round(tree?(root-sx)*scale:pic.width/2)}
   sprites.set(key,entry)
  }
- g.save()
- g.translate(Math.round(x),Math.round(y))
- if(flip)g.scale(-1,1)
- if(fade)g.globalAlpha=tree ? .35 : .38
- if(!tree)g.scale(.5,.5)
- g.drawImage(entry.pic,-entry.anchor,-entry.pic.height)
- g.restore()
-}
-function glow(x,y,r,color){
- let p=g.createRadialGradient(x,y,0,x,y,r);p.addColorStop(0,color);p.addColorStop(1,color.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,p)
-}
-function shade(x,y,w){
- g.fillStyle='#152e3860';g.beginPath();g.ellipse(x+w*.23,y,w,w*.27,.12,0,Math.PI*2);g.fill()
+ ctx.save()
+ ctx.translate(Math.round(x),Math.round(y))
+ if(flip)ctx.scale(-1,1)
+ if(fade)ctx.globalAlpha=tree ? .35 : .38
+ if(!tree)ctx.scale(.5,.5)
+ ctx.drawImage(entry.pic,-entry.anchor,-entry.pic.height)
+ ctx.restore()
 }

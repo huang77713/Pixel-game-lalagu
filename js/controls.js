@@ -1,7 +1,15 @@
 function button(t,f){let b=document.createElement('button');b.textContent=t;b.onclick=f;$('bar').append(b)}
 tools.forEach((t,i)=>button(t,()=>{mode=i;map=false;select()}))
 function select(){[...$('bar').children].forEach((b,i)=>b.className=i===mode?'on':'')}
-select();button('全岛 M',()=>map=!map);button('☾ / ☀',()=>{s.night=!s.night;save()})
+select();button('全岛 M',()=>map=!map);const clock=document.createElement('span')
+clock.id='clock';$('bar').append(clock)
+for(const [label,h] of [['清晨',6.8],['白天',12],['黄昏',18],['夜晚',21]]){
+ button(label,()=>{s.auto=false;targetHour=h;autoButton.textContent='自动';save()})
+}
+button('自动',()=>{s.auto=!s.auto;autoButton.textContent=s.auto?'暂停':'自动';save()})
+const autoButton=$('bar').lastChild
+if(s.auto)autoButton.textContent='暂停'
+
 onkeydown=e=>{let k=e.key.toLowerCase();keys[k]=true;if(k.startsWith('arrow'))e.preventDefault();if(k==='m'&&!e.repeat)map=!map}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>Object.keys(keys).forEach(k=>keys[k]=false)
 function point(e){let r=c.getBoundingClientRect();return [Math.floor(s.x+((e.clientX-r.left)/r.width*576-288)/16),Math.floor(s.y+((e.clientY-r.top)/r.height*304-152)/16)]}

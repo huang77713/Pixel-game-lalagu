@@ -9,3 +9,5 @@ button:hover{background:#987045}
 button{background:#394c3d;border:1px solid #9f916344;padding:8px 13px}
 #bar{padding:10px}
 body>div:first-child{padding:12px;letter-spacing:2px}
+#clock{font-variant-numeric:tabular-nums;margin:0 8px}
+#bar button{padding:7px 9px}
