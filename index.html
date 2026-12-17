@@ -7,8 +7,8 @@
 <p id="nextSky"></p><section id="periods"></section>
 <p>小雨和阵雨会自动浇灌全岛幼苗。雪天不会浇水。</p>
 <label><input type="checkbox" id="effects"> 显示天气与环境动态</label>
-<h3>天气预览</h3><p id="fxHint"></p><section id="samples"></section>
-<p>预览时暂停日历和操作，不会触发浇水。按 Esc 返回。</p>
+<details id="testWeather"><summary style="cursor:pointer;margin-top:16px">单次天气测试 · 10 秒</summary><p id="fxHint"></p><section id="samples"></section>
+<p>10 秒后自动恢复真实天气，按 Esc 可提前退出。测试不推进日历，也不会浇水。</p></details>
 </dialog>
 <dialog id="titleScreen"><section><small>◆　四 季 岛 屿　◆</small><h1>小岛物语</h1><p id="slot"></p><button id="enter">开始游戏</button><button id="help">操作指南</button><p id="guide" hidden>WASD 或方向键移动，M 查看全岛。<br>选工具后点击身边地块，点击日期查看四季。<br>进度自动保存在当前浏览器中。</p></section></dialog>
 <dialog id="book">
@@ -21,7 +21,7 @@
 <h3>鱼类预告 · 钓鱼尚未开放</h3><p id="fish"></p>
 <button id="look"></button><p><small>预览期间日历暂停，退出后回到原季节。</small></p>
 </dialog>
-<div><button id="home">主菜单</button> 小岛物语　·　风物 0.10.1　<button id="date"></button><button id="weather">天气 · 加载中</button><button id="endWeather" hidden>退出天气预览</button><span id="status"></span><button hidden id="return">退出季节预览</button>　　 <span id="info"></span></div><canvas id="world" width="1152" height="608"></canvas>
+<div><button id="home">主菜单</button> 小岛物语　·　风物 0.10.2　<button id="date"></button><button id="weather">天气 · 加载中</button><button id="endWeather" hidden>退出天气预览</button><span id="status"></span><button hidden id="return">退出季节预览</button>　　 <span id="info"></span></div><canvas id="world" width="1152" height="608"></canvas>
 <div id="bar"></div>WASD / 方向键移动　·　点击地块使用工具　·　M 全岛地图　·　点击日期选种，点击天气查看预报　·　时段仅预览光照
 <script src="js/state.js?v=101"></script>
 <script src="data/art.js?v=101"></script>
@@ -36,7 +36,7 @@
 <script src="data/environment.js?v=101"></script>
 <script src="js/environment.js?v=101"></script>
 <script src="js/scene.js?v=101"></script>
-<script src="js/weather.js?v=101"></script>
+<script src="js/weather.js?v=102"></script>
 <script src="js/title.js?v=101"></script>
 <script src="js/main.js?v=101"></script>
 </html>

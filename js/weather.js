@@ -12,19 +12,26 @@ const forecast=$('forecast')
 let lastNotice=-1
 let demoSky=null,observed=-1,shown='',weatherTime=0
 s.effects=s.effects??!matchMedia('(prefers-reduced-motion: reduce)').matches
+// One random seed per save. Looking ahead or previewing never consumes a roll.
+if(!Number.isInteger(s.weatherSeed))s.weatherSeed=crypto.getRandomValues(new Uint32Array(1))[0]
 function prediction(slot){
- const day=Math.floor(slot/4),season=dateAt(day).season
- if(slot===1)return 0
- // Every season includes precipitation, even in unusually dry sequences.
- if(day%7===2&&slot%4===2)return season===3?5:3
- const choices=weights[season]
- return choices[Math.floor(hash(slot+101,31)*choices.length)]
+ const choices=weights[dateAt(Math.floor(slot/4)).season]
+ let x=(s.weatherSeed+Math.imul(slot,0x9e3779b9))>>>0
+ x=Math.imul(x^(x>>>16),0x7feb352d)
+ x=Math.imul(x^(x>>>15),0x846ca68b)
+ return choices[Math.floor(((x^(x>>>16))>>>0)/4294967296*choices.length)]
 }
+let demoUntil=0
 function currentSlot(){return s.day*4+Math.floor(s.seconds/900)}
 function sky(){return demoSky??(previewSeason===null?prediction(currentSlot()):prediction(previewSeason*28+Math.floor(s.seconds/900)))}
 function wet(id){return id===3||id===4}
 function weatherPaused(){return demoSky!==null||forecast.open}
 function updateWeather(dt){
+ if(demoSky!==null){
+  const seconds=Math.ceil((demoUntil-performance.now())/1000)
+  if(seconds<=0)leaveWeather()
+  else if($('endWeather').textContent!==('结束测试 · '+seconds+' 秒'))$('endWeather').textContent='结束测试 · '+seconds+' 秒'
+ }
  const slot=currentSlot(),actual=prediction(slot)
  if(slot!==observed&&!weatherPaused()&&previewSeason===null){
   observed=slot
@@ -44,7 +51,8 @@ function updateWeather(dt){
  if(shown!==label){$('weather').textContent=label;shown=label}
 }
 function leaveWeather(){
- demoSky=null
+ demoSky=null;demoUntil=0
+ $('weather').disabled=false
  $('endWeather').hidden=true
  $('bar').inert=false
  $('date').disabled=false
@@ -56,7 +64,9 @@ function previewSky(id){
   return
  }
  forecast.close()
- demoSky=id;map=false;hover=null
+ demoSky=id;demoUntil=performance.now()+10000;map=false;hover=null
+ $('weather').disabled=true
+ $('endWeather').textContent='结束测试 · 10 秒'
  $('endWeather').hidden=false
  $('date').disabled=true
  $('bar').inert=true
@@ -77,6 +87,7 @@ $('weather').onclick=()=>{
   el.textContent=(i===0?'当前':(p%4===0?'明日 ':'')+periods[p%4])+'\n'+skies[prediction(p)]
   $('periods').append(el)
  }
+ $('testWeather').open=false
  $('samples').replaceChildren()
  skies.forEach((label,id)=>{
   const b=document.createElement('button')
