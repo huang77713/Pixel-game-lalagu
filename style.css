@@ -39,3 +39,15 @@ body:has(#titleScreen[open]){overflow:hidden}
 #titleScreen button:focus:not(:focus-visible){outline:none}
 #guide{background:#152e27e6;width:fit-content;margin:auto;padding:12px 20px;border-radius:12px}
 @media(max-aspect-ratio:1/1){#titleScreen section{margin:0}#titleScreen{background-position:35% center}}
+#forecast{background:#fff4d9;color:#26483b;text-align:left;padding:24px;border:3px solid #bf955c;border-radius:18px;width:min(456px,80vw)}
+#forecast::backdrop{background:#10251fa6}
+#forecast form{float:right}
+#forecast button{color:#fff6dc}
+#forecast button.on,#periods span:first-child{background:#f4c768;color:#293e32}
+#periods{display:flex;gap:6px}
+#periods span{white-space:pre-line;flex:1;padding:10px 0;background:#ede2ca;text-align:center;line-height:1.7;border-radius:9px}
+#forecast p{font-size:13px;color:#597061}
+#forecast label{cursor:pointer;font-weight:bold}
+#effects{accent-color:#285641}
+#weather{background:#325b60}
+body:has(#return:not([hidden])) #weather{display:none}

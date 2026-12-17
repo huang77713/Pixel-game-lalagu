@@ -2,6 +2,7 @@ function scene(time,dx,dy,dt){
  const X=x=>Math.round(288+(x-s.x)*16),Y=y=>Math.round(152+(y-s.y)*16),objects=[],lights=[]
  let add=(id,x,y,w,flip=false)=>{objects.push({id,x,y,w,flip})}
  const clip=terrain(X,Y,time),bridges=[],props=[]
+ groundWeather(clip,X,Y)
  highland(X,Y,time)
  for(let y=Math.floor(s.y)-10;y<s.y+18;y++)for(let x=Math.floor(s.x)-23;x<s.x+23;x++){
  let t=tile(x,y),a=X(x),b=Y(y),n=hash(x+8,y)
@@ -30,6 +31,8 @@ function scene(time,dx,dy,dt){
  for(const p of props)objects.push({y:p.y,paint:()=>p.pine?islandSprite(2,p.x,p.y,42,56):detail(p.group,p.name,p.x,p.y,p.w,p.flip)})
  objects.sort((a,b)=>a.y-b.y)
  for(let o of objects)o.paint?o.paint():sprite(o.id,o.x,o.y,o.w,o.flip,(o.id===0||o.id>=9)&&o.y>152&&o.y<152+o.w&&Math.abs(o.x-288)<o.w*.48)
+ windLeaves(objects)
  illuminate(time,lights)
+ atmosphere()
  if(hover){g.strokeStyle='#fff4bd';g.strokeRect(X(hover[0]),Y(hover[1]),16,16)}
 }

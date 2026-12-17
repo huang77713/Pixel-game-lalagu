@@ -2,6 +2,7 @@ const menu=$('titleScreen')
 function titleScreen(){
  if(playing)save()
  playing=false
+ if(demoSky!==null)leaveWeather()
  Object.keys(keys).forEach(k=>keys[k]=false)
  map=false;hover=null;previewHour=null
  if(previewSeason!==null)$('return').click()

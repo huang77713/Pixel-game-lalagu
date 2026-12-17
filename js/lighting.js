@@ -21,8 +21,10 @@ function illuminate(time,lights){
  const base=[255,255,251].map((v,i)=>Math.round(v*(1-darkness)+[62,113,190][i]*darkness+[54,-3,-53][i]*warmth))
  
  light.globalCompositeOperation='source-over'
- light.fillStyle='rgb('+base.join(',')+')'
+ weatherLight()
+ light.fillStyle='rgb('+base.map((v,i)=>Math.round(v*lightTint[i])).join(',')+')'
  light.fillRect(0,0,576,304)
+ clouds()
  light.globalCompositeOperation='lighter'
  light.globalAlpha=Math.max(darkness,warmth*.55)
  pool(288,136,18,23,'#513425')
@@ -42,6 +44,7 @@ function illuminate(time,lights){
  g.globalCompositeOperation='multiply'
  g.drawImage(lightCanvas,0,0)
  g.restore()
+ if(!s.effects||wet(sky())||sky()===5)return
  for(let i=1;i<=13;i++){
   const x=hash(i,2)*576+Math.sin(time*.001+i)*6,y=hash(i,5)*304+Math.cos(time*.0015+i)*4
   g.globalAlpha=darkness*(.58+.37*Math.sin(i+time*.002))

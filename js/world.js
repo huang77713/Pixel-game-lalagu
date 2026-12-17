@@ -44,6 +44,7 @@ function use(x,y){
   }
   v=mode===1?'苗':m
  }else return tell(mode===2?'请选择未浇水的幼苗':'请选空地，木桥只能铺在溪面')
+ if(v==='苗'&&wet(prediction(currentSlot()))){v=now+30000;m='播种并自动浇水'}
  if(v==='')delete s.planted[k]
  s.tiles[k]=v;save();tell(m+'完成')
 }
