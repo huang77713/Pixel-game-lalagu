@@ -6,6 +6,6 @@ def read(name):
     return (root/name).read_text(encoding='utf-8')
 html=read('index.html').replace('<link rel="stylesheet" href="style.css">','<style>'+read('style.css')+'</style>')
 html=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>\n'+read(m[1])+'\n</script>',html)
-for image in (root/'assets').glob('*.webp'):
-    html=html.replace('assets/'+image.name,'data:image/webp;base64,'+base64.b64encode(image.read_bytes()).decode())
+for image in (root/'assets').rglob('*.webp'):
+    html=html.replace(image.relative_to(root).as_posix(),'data:image/webp;base64,'+base64.b64encode(image.read_bytes()).decode())
 (root/'preview.html').write_text(html,encoding='utf-8')

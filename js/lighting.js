@@ -81,7 +81,13 @@ function project(objects,clip,time,bridges){
   sprite(o.id,0,0,o.w,o.flip,false,shadow)
   shadow.restore()
  }
- for(const [x,y] of bridges){
+ for(const [x,y,rear,front,lamp] of bridges){
+  if(!front)continue
+  shadow.save()
+  shadow.translate(x,y+17)
+  shadow.scale(1,-.8)
+  railing(0,0,lamp,shadow)
+  shadow.restore()
   shadow.fillStyle='#402d24';shadow.fillRect(x,y+16,16,5)
   shadow.fillStyle='#bc8151';shadow.fillRect(x+1,y+21,3,6)
  }
