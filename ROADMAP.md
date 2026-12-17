@@ -1,4 +1,4 @@
-# 山间小院 · 开发计划与验收表
+# 小岛物语 · 开发计划与验收表
 
 2026-12-17 首次盘点 · 基线 [66118d1](https://github.com/huang77713/Pixel-game-lalagu/commit/66118d141385e5fb1e44ebc0daf8a86a78ee0dcf) · [试玩](https://huang77713.github.io/Pixel-game-lalagu/)
 
