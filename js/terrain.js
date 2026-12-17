@@ -15,12 +15,12 @@ function trail(x){
  return bend+(96.5-bend)*Math.max(0,1-Math.min(Math.abs(x-86),Math.abs(x-101))/5)
 }
 function chunk(cx,cy){
- const key=cx+','+cy
+ const key=visualSeason()+':'+cx+','+cy
  if(chunks.has(key))return chunks.get(key)
  const canvas=document.createElement('canvas')
  canvas.width=canvas.height=128
  const q=canvas.getContext('2d'),runs=[],ripples=[]
- const grass=['#518348','#659442','#76a341','#87ae42','#97b846','#a7c14d','#b5cc5b']
+ const grass=seasonArt[visualSeason()].grass
  const soil=['#a26d49','#bd8252','#d59860','#e0aa70','#efbd80']
  const river=['#124d65','#155e71','#167083','#198898','#299f9e','#54bca7','#85cda7']
  function dot(x,y,w,h,color){q.fillStyle=color;q.fillRect(x,y,w,h)}
@@ -67,9 +67,9 @@ function chunk(cx,cy){
    let h=e<.34?6:1+Math.floor(hash(a-7,b)*2)
    for(let k=0;k<3;k++){
     const off=Math.floor(hash(a+k,b+1)*3)
-    dot(x+k*2,y-h+off,1,h,'#467739')
-    dot(x+k*2+1,y-h+off-1,1,1,'#bbd557')
-    if(r<.038)dot(x+k*2,y-h+k-2,2,2,k===1?'#ffcf56':'#fff3cd')
+    dot(x+k*2,y-h+off,1,h,seasonArt[visualSeason()].blade)
+    dot(x+k*2+1,y-h+off-1,1,1,seasonArt[visualSeason()].tip)
+    if(r<.038&&visualSeason()!==3)dot(x+k*2,y-h+k-2,2,2,k===1?'#ffcf56':'#fff3cd')
    }
   }
  }

@@ -1,8 +1,20 @@
 <!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>山间小院 · 岛屿试建</title>
 <link rel="stylesheet" href="style.css">
-<div>山间小院　·　溪畔 06　　 <span id="info"></span></div><canvas id="world" width="1152" height="608"></canvas>
-<div id="bar"></div>WASD / 方向键移动　·　点击地块使用工具　·　M 全岛地图　·　点击时段切换光照，自动模式下 60 分钟一天
+<dialog id="book">
+<form method="dialog"><button aria-label="关闭">×</button></form>
+<small>山间小院　/　四季手册</small>
+<h2 id="heading"></h2>
+<div id="tabs"></div><div id="days"></div>
+<h3>露天播种</h3><div id="seeds"></div>
+<small>点击可用种子开始播种。已种作物跨季保留。</small>
+<h3>鱼类预告 · 钓鱼尚未开放</h3><p id="fish"></p>
+<button id="look"></button><p><small>预览期间日历暂停，退出后回到原季节。</small></p>
+</dialog>
+<div>山间小院　·　四季 07　<button id="date"></button><span id="status"></span><button hidden id="return">退出季节预览</button>　　 <span id="info"></span></div><canvas id="world" width="1152" height="608"></canvas>
+<div id="bar"></div>WASD / 方向键移动　·　点击地块使用工具　·　M 全岛地图　·　点击日期查看日历或选种　·　时段仅预览光照
 <script src="js/state.js"></script>
+<script src="data/art.js"></script>
+<script src="js/calendar.js"></script>
 <script src="js/world.js"></script>
 <script src="js/controls.js"></script>
 <script src="js/walk.js"></script>

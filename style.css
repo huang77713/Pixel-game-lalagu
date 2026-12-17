@@ -11,3 +11,17 @@ button{background:#394c3d;border:1px solid #9f916344;padding:8px 13px}
 body>div:first-child{padding:12px;letter-spacing:2px}
 #clock{font-variant-numeric:tabular-nums;margin:0 8px}
 #bar button{padding:7px 9px}
+#book{background:#fff4d9;color:#26483b;text-align:left;padding:24px;border:3px solid #bf955c;border-radius:18px;width:min(435px,80vw)}
+#book::backdrop{background:#10251fc4}
+#book button{color:#fff6dc}
+#book button.on,#days .today,#look{background:#f4c768;color:#293e32}
+#book button:disabled{opacity:.42;cursor:default}
+#book form{float:right}
+#book div{padding:0}
+#book h2,#book h3{margin:14px 0 6px}
+#days{display:flex;gap:5px;margin:12px 0}
+#days span{flex:1;padding:8px 0;background:#eadfc5;text-align:center;border-radius:6px}
+#fish{white-space:pre-line;line-height:1.8;margin-top:4px}
+#status{color:#ffdc91;font-size:13px}
+#book #look{color:#293e32;margin-top:5px}
+body:has(#return:not([hidden])) #bar{pointer-events:none;opacity:.5}

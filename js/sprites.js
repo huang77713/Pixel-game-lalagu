@@ -21,6 +21,10 @@ trees.src="assets/trees.webp"
 const crowns=[[32,53,496,417,271],[580,18,382,452,755],[1044,45,459,425,1205]]
 const grove={"68,94":10,"66,95":9,"63,95":13,"87,103":10,"90,103":11,"76,106":14,"81,91":12,"61,96":10}
 function treeId(x,y){
+ const variant=seasonArt[visualSeason()]
+ return variant.tree+baseTree(x,y)%3
+}
+function baseTree(x,y){
  if(grove[x+","+y])return grove[x+","+y]
  return 9+(hash(x+8,y)>.72?3:0)+Math.floor(hash(x+54,y+97)*3)
 }
@@ -30,7 +34,7 @@ function sprite(id,x,y,w,flip=false,fade=false,ctx=g){
  const tree=id>=9, source=tree?trees:atlas
  if(!source.naturalWidth)return
  const size=tree?Math.round(w/4)*4:Math.round(w)
- const key=id*256+size
+ const key=(tree?visualSeason()*10000:0)+id*256+size
  let entry=sprites.get(key)
  if(!entry){
   let [sx,sy,sw,sh,root]=tree?crowns[id%3]:cells[id]
@@ -40,6 +44,7 @@ function sprite(id,x,y,w,flip=false,fade=false,ctx=g){
   pic.width=Math.round(sw*scale);pic.height=Math.round(sh*scale)
   const ctx=pic.getContext('2d')
   ctx.imageSmoothingEnabled=false
+  if(tree)ctx.filter=seasonArt[visualSeason()].filter
   ctx.drawImage(source,sx,sy,sw,sh,0,0,pic.width,pic.height)
   entry={pic,anchor:Math.round(tree?(root-sx)*scale:pic.width/2)}
   sprites.set(key,entry)

@@ -16,7 +16,7 @@ function scene(time,dx,dy,dt){
  else if(t==='石路'){rect(a,b,16,16,'#927b65');for(let j=0;j<4;j++)rect(a+j%2*8,b+(j>>1)*8,7,7,j%2?'#c1ae95':'#cebea6')}
  else if(t==='围栏'){for(let j of [3,9]){rect(a,b+j,16,4,'#814d2b');rect(a,b+j,16,1,cream)}rect(a+5,b-3,5,18,brown);rect(a+5,b-3,5,3,cream)}
  else if(t==='花盆'){rect(a+3,b+8,11,8,brown);add(7,a+8,b+11,17)}
- else{rect(a,b,16,16,t==='苗'?'#985c30':'#603c2a');rect(a+3,b+4,6,4,'#82b63b');rect(a+8,b+1,6,6,'#436b21');if(Date.now()>=t){rect(a+3,b+6,11,8,'#f0861e');rect(a+5,b+6,3,6,'#ffc048')}}
+ else{rect(a,b,16,16,t==='苗'?'#985c30':'#603c2a');rect(a+3,b+4,6,4,'#82b63b');rect(a+8,b+1,6,6,'#436b21');if(Date.now()>=t){rect(a+3,b+6,11,8,crops.find(f=>f.name===s.planted[x+','+y])?.color||'#f0861e');rect(a+5,b+6,3,6,'#ffc048')}}
  }
  add(6,X(kitten.x),Y(kitten.y),20,kitten.moving?kitten.left:!kitten.left)
  add(walker.face,288,152,22,walker.left)

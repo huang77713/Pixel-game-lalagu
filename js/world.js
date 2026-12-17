@@ -27,7 +27,7 @@ function use(x,y){
  if(t==='家'||land(x,y)==='海')return tell('这里不能改建')
  if(mode===0){
  if(t==='树'||t==='丛'){s.wood++;v=''}
- else if(typeof t==='number'&&now>=t){s.crop++;v=''}
+ else if(typeof t==='number'&&now>=t){s.crop++;const name=s.planted[k]||'旧作物';s.harvest[name]=(s.harvest[name]||0)+1;m='收获'+name;v=''}
  else return tell(t==='苗'?'给幼苗浇水':typeof t==='number'?'还需 '+Math.ceil((t-now)/1000)+' 秒':'选择树、草丛或成熟作物')
  }else if(mode===2&&t==='苗')v=now+30000
  else if(mode===8&&t&&t!=='树'&&t!=='丛'){
@@ -35,7 +35,13 @@ function use(x,y){
  v=''
  }else if(!t&&mode!==2&&mode!==8&&(land(x,y)==='溪')===(mode===7)){
  if([4,5,6].includes(mode)&&Math.floor(s.x)===x&&Math.floor(s.y)===y)return tell('脚下需要留空')
- v=mode===1?'苗':m
+ if(mode===1){
+   const crop=crops.find(a=>a.name===s.seed)
+   if(!crop||!available(crop,currentSeason()))return tell('请在日历里选择当季种子')
+   s.planted[k]=s.seed
+  }
+  v=mode===1?'苗':m
  }else return tell(mode===2?'请选择未浇水的幼苗':'请选空地，木桥只能铺在溪面')
+ if(v==='')delete s.planted[k]
  s.tiles[k]=v;save();tell(m+'完成')
 }
