@@ -1,0 +1,90 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>山间小院 · 岛屿试建</title>
+<style>body{margin:0;background:#153839;color:#fff6db;text-align:center;font:15px system-ui}canvas{width:min(100%,145vh);image-rendering:pixelated;display:block;margin:auto;cursor:crosshair}button{background:#315556;color:inherit;padding:8px;border:0;margin:3px;border-radius:7px;cursor:pointer}button.on{background:#ffdc91;color:#293b34}div{padding:6px}</style>
+<div>山间小院　·　试建 01　　 <span id="info"></span></div><canvas id="world" width="576" height="304"></canvas>
+<div id="bar"></div>WASD / 方向键移动　·　点击地块使用工具　·　M 全岛地图　·　月亮切换昼夜
+<script>
+const $=id=>document.getElementById(id),c=$('world'),g=c.getContext('2d'),N=192,key='lalagu-v1',keys={},tools=['采集','播种','浇水','石路','围栏','花盆','灯柱','木桥','拆除']
+let s={x:72.5,y:96.5,wood:0,crop:0,tiles:{},night:false},map=false,mode=0,msg='',until=0,hover,dirty=false
+try{Object.assign(s,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
+function tell(t){msg=t;until=Date.now()+2000}
+function save(){try{localStorage.setItem(key,JSON.stringify(s));dirty=false}catch{tell('浏览器未允许存档')}}
+setInterval(()=>{if(dirty)save()},1000);onpagehide=save
+function hash(x,y){let a=Math.sin(x*113+y*79)*43758;return a-Math.floor(a)}
+function land(x,y){
+ let d=Math.hypot(x-96,y-96)+4*Math.sin(x*.16)+3*Math.cos(y*.25)
+ if(d>89)return '海'
+ if(Math.abs(x-99-7*Math.sin(y*.095))<2.4)return '溪'
+ return d>84?'沙':'草'
+}
+function tile(x,y){
+ let k=x+','+y
+ if(k in s.tiles)return s.tiles[k]
+ if(x>=69&&x<=74&&y>=91&&y<=94)return '家'
+ if(land(x,y)==='溪'&&[56,96,138].includes(y))return '木桥'
+ if(land(x,y)!=='草'||Math.hypot(x-72,y-96)<4)return ''
+ let n=hash(x,y)
+ return n<.078?'树':n<.14?'丛':''
+}
+function open(x,y){let t=tile(x,y);return t==='木桥'||(!['溪','海'].includes(land(x,y))&&!['树','家','围栏','灯柱','花盆'].includes(t))}
+function use(x,y){
+ let k=x+','+y,t=tile(x,y),m=tools[mode],v,now=Date.now()
+ if(Math.hypot(x+.5-s.x,y+.5-s.y)>6)return tell('靠近一点，操作距离为 6 格')
+ if(t==='家'||land(x,y)==='海')return tell('这里不能改建')
+ if(mode===0){
+ if(t==='树'||t==='丛'){s.wood++;v=''}
+ else if(typeof t==='number'&&now>=t){s.crop++;v=''}
+ else return tell(t==='苗'?'给幼苗浇水':typeof t==='number'?'还需 '+Math.ceil((t-now)/1000)+' 秒':'选择树、草丛或成熟作物')
+ }else if(mode===2&&t==='苗')v=now+30000
+ else if(mode===8&&t&&t!=='树'&&t!=='丛'){
+ if(t==='木桥'&&Math.floor(s.x)===x&&Math.floor(s.y)===y)return tell('先走下桥')
+ v=''
+ }else if(!t&&mode!==2&&mode!==8&&(land(x,y)==='溪')===(mode===7)){
+ if([4,5,6].includes(mode)&&Math.floor(s.x)===x&&Math.floor(s.y)===y)return tell('脚下需要留空')
+ v=mode===1?'苗':m
+ }else return tell(mode===2?'请选择未浇水的幼苗':'请选空地，木桥只能铺在溪面')
+ s.tiles[k]=v;save();tell(m+'完成')
+}
+function button(t,f){let b=document.createElement('button');b.textContent=t;b.onclick=f;$('bar').append(b)}
+tools.forEach((t,i)=>button(t,()=>{mode=i;map=false;select()}))
+function select(){[...$('bar').children].forEach((b,i)=>b.className=i===mode?'on':'')}
+select();button('全岛 M',()=>map=!map);button('☾ / ☀',()=>{s.night=!s.night;save()})
+onkeydown=e=>{let k=e.key.toLowerCase();keys[k]=true;if(k.startsWith('arrow'))e.preventDefault();if(k==='m'&&!e.repeat)map=!map}
+onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>Object.keys(keys).forEach(k=>keys[k]=false)
+function point(e){let r=c.getBoundingClientRect();return [Math.floor(s.x+((e.clientX-r.left)/r.width*576-288)/16),Math.floor(s.y+((e.clientY-r.top)/r.height*304-152)/16)]}
+c.onmousemove=e=>hover=point(e);c.onmouseleave=()=>hover=null;c.onclick=e=>{if(map)map=false;else use(...point(e))}
+function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)}
+const green='#83b960',brown='#875034',cream='#ffe1a1',blue='#345879',dark='#214c42',sea='#298da3'
+function draw(x,y,X,Y){
+ let l=land(x,y),t=tile(x,y),n=hash(x,y)
+ let r=(a,b,w,h,col)=>rect(X+a,Y+b,w,h,col)
+ r(0,0,16,16,l==='草'?(n>.55?green:'#88bd63'):l==='沙'?cream:l==='溪'?'#47bfc0':sea)
+ if(l==='海'||l==='溪'){if(n>.6)r(4,6+Math.round(Math.sin(Date.now()/500+x)),7,1,'#8cddd4')}
+ else if(l==='草'){r(3,4,2,3,'#6ca753');r(6,6,2,1,n>.87?cream:'#acd26e')}
+ if(!t)return
+ if(t==='树'||t==='丛'){r(6,9,4,7,brown);r(1,4,14,9,dark);r(3,1,10,10,t==='树'?'#307752':'#579245');r(4,1,6,4,'#97c755');if(t==='丛')r(9,6,3,3,'#ffac83')}
+ else if(t==='家'){r(0,0,16,16,y<94?blue:cream);r(0,13,16,3,y<94?'#294563':brown);if(y===94)r(4,2,9,x===72?14:8,x===72?brown:'#ffac46')}
+ else if(t==='木桥'||t==='石路'){r(0,0,16,16,t==='木桥'?brown:'#beb89d');r(1,1,14,13,t==='木桥'?'#d29958':'#ded5b5')}
+ else if(t==='围栏'){r(0,6,16,5,brown);r(4,2,5,13,brown);r(4,2,5,3,cream)}
+ else if(t==='灯柱'){r(6,2,4,14,brown);r(3,1,10,8,'#ffca55');r(5,2,6,5,'#fffdd2')}
+ else {r(2,8,12,7,t==='花盆'?'#c66745':t==='苗'?brown:'#593d32');r(7,4,3,7,dark);r(3,4,6,4,'#438542');if(t==='花盆'||Date.now()>=t)r(7,1,7,7,t==='花盆'?'#ff93a1':'#ff912d')}
+}
+let last=0,cat=[70,97]
+function frame(time){
+ requestAnimationFrame(frame)
+ let dt=Math.min(.06,(time-last)/1000);if(dt<.025)return;last=time
+ let dx=(keys.d||keys.arrowright||0)-(keys.a||keys.arrowleft||0),dy=(keys.s||keys.arrowdown||0)-(keys.w||keys.arrowup||0),speed=dt*6/(Math.hypot(dx,dy)||1)
+ if(!map&&(dx||dy)){if(open(Math.floor(s.x+dx*speed),Math.floor(s.y)))s.x+=dx*speed;if(open(Math.floor(s.x),Math.floor(s.y+dy*speed)))s.y+=dy*speed;dirty=true}
+ $('info').textContent=Date.now()<until?msg:'木材 '+s.wood+'　收成 '+s.crop+'　·　'+Math.floor(s.x)+' , '+Math.floor(s.y)+'　'+(map?'点击返回':'自由建造')
+ if(map){rect(0,0,576,304,sea);for(let y=0;y<N;y++)for(let x=0;x<N;x++){let l=land(x,y);if(l!=='海')rect(144+x*1.5,8+y*1.5,2,2,s.tiles[x+','+y]?brown:l==='溪'?sea:l==='沙'?cream:green)}
+ rect(249,145,9,6,blue);rect(142+s.x*1.5,6+s.y*1.5,5,5,'#ff521e');return}
+ let X=x=>288+(x-s.x)*16,Y=y=>152+(y-s.y)*16,lights=[]
+ for(let y=Math.floor(s.y)-10;y<=s.y+10;y++)for(let x=Math.floor(s.x)-19;x<=s.x+19;x++){draw(x,y,X(x),Y(y));if(tile(x,y)==='灯柱'||y===94&&x===72)lights.push([X(x)+8,Y(y)+6])}
+ if(Math.hypot(cat[0]-s.x,cat[1]-s.y)>1.6)cat=[s.x-1.1,s.y+.5]
+ let a=X(cat[0]),b=Y(cat[1]);rect(a,b,11,7,'#ec8937');rect(a,b-4,3,4,brown);rect(a+7,b-4,3,4,brown);rect(a+3,b+3,5,3,cream)
+ let step=(dx||dy)?Math.round(Math.sin(time/80)*2):0
+ rect(282,148,4,5+step,brown);rect(290,148,4,5-step,brown);rect(282,139,12,10,blue);rect(282,130,12,10,cream);rect(278,128,20,4,'#edac46');rect(282,123,12,6,'#ffce65')
+ if(s.night){rect(0,0,576,304,'#12204f99');for(let [x,y] of lights){let p=g.createRadialGradient(x,y,0,x,y,42);p.addColorStop(0,'#ffcf66cc');p.addColorStop(1,'#ffd78a00');rect(x-42,y-42,84,84,p)}}
+ if(hover){g.strokeStyle='white';g.strokeRect(Math.floor(X(hover[0]))+.5,Math.floor(Y(hover[1]))+.5,15,15)}
+}
+requestAnimationFrame(frame)
+</script></html>
