@@ -1,0 +1,11 @@
+body{margin:0;background:#192d29;color:#fff6db;text-align:center;font:15px system-ui}
+canvas{width:min(100%,149vh);image-rendering:pixelated;display:block;margin:auto;cursor:crosshair}
+button{background:#315556;color:inherit;padding:8px;border:0;margin:3px;border-radius:7px;cursor:pointer}
+button.on{background:#ffdc91;color:#293b34}
+div{padding:6px}
+canvas{border-radius:12px}
+body{padding-top:1vh}
+button:hover{background:#987045}
+button{background:#394c3d;border:1px solid #9f916344;padding:8px 13px}
+#bar{padding:10px}
+body>div:first-child{padding:12px;letter-spacing:2px}
