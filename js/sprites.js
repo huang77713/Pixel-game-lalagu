@@ -1,5 +1,8 @@
 function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)}
 const green='#83b960',brown='#875034',cream='#ffe1a1',blue='#345879',dark='#214c42',sea='#298da3'
+const winterAtlas=new Image()
+winterAtlas.src='assets/environment/winter.webp'
+const snowCells=[[48,0,569,583],[635,18,558,566,896],[104,615,447,587,323],[634,644,542,559,826]]
 const atlas=new Image()
 atlas.src="assets/atlas.webp"
 g.scale(2,2)
@@ -31,20 +34,21 @@ function baseTree(x,y){
 // Sample each size once, keeping the trunk anchored to its collision cell.
 const sprites=new Map()
 function sprite(id,x,y,w,flip=false,fade=false,ctx=g){
- const tree=id>=9, source=tree?trees:atlas
+ const tree=id>=9, snowy=visualSeason()===3&&(tree||id===0)&&winterAtlas.naturalWidth
+ const source=snowy?winterAtlas:tree?trees:atlas
  if(!source.naturalWidth)return
  const size=tree?Math.round(w/4)*4:Math.round(w)
- const key=(tree?visualSeason()*10000:0)+id*256+size
+ const key=(snowy?50000:0)+(tree?visualSeason()*10000:0)+id*256+size
  let entry=sprites.get(key)
  if(!entry){
-  let [sx,sy,sw,sh,root]=tree?crowns[id%3]:cells[id]
+  let [sx,sy,sw,sh,root]=snowy?snowCells[tree?1+id%3:0]:tree?crowns[id%3]:cells[id]
   if(id>=12)sy+=512
-  const density=tree?1:2,scale=density*size/(tree?440:sw)
+  const density=tree?1:2,scale=density*size/(tree?(snowy?565:440):sw)
   const pic=document.createElement('canvas')
   pic.width=Math.round(sw*scale);pic.height=Math.round(sh*scale)
   const ctx=pic.getContext('2d')
   ctx.imageSmoothingEnabled=false
-  if(tree)ctx.filter=seasonArt[visualSeason()].filter
+  if(tree&&!snowy)ctx.filter=seasonArt[visualSeason()].filter
   ctx.drawImage(source,sx,sy,sw,sh,0,0,pic.width,pic.height)
   entry={pic,anchor:Math.round(tree?(root-sx)*scale:pic.width/2)}
   sprites.set(key,entry)

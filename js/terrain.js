@@ -21,7 +21,8 @@ function chunk(cx,cy){
  canvas.width=canvas.height=128
  const q=canvas.getContext('2d'),runs=[],ripples=[]
  const grass=seasonArt[visualSeason()].grass
- const soil=['#a26d49','#bd8252','#d59860','#e0aa70','#efbd80']
+ const winter=visualSeason()===3
+ const soil=winter?['#a1b4c9','#b1c6db','#c0d2e2','#cbdbe7','#d4e4ee']:['#a26d49','#bd8252','#d59860','#e0aa70','#efbd80']
  const river=['#124d65','#155e71','#167083','#198898','#299f9e','#54bca7','#85cda7']
  function dot(x,y,w,h,color){q.fillStyle=color;q.fillRect(x,y,w,h)}
  for(let j=0;j<128;j++){
@@ -60,7 +61,13 @@ function chunk(cx,cy){
    }
    else if(d<0||d<.21&&r<.12)color=soil[Math.min(4,Math.floor(fine+medium*1.3+r*.6+Math.min(1.8,-d*2+.5)))]
    else if(r<.014)color='#c9d96c'
-   if(e<.22)color=e<.11?'#425550':'#81735a'
+   if(winter){
+    if(shore>-5.8&&shore<-.48&&d>0)color=grass[Math.floor(3+medium*3+fine)]
+    if(r<.014&&d>=0)color='#fff'
+    if(e>=.1&&e<.42)color='#f5fcff'
+   }
+   if(e<.1&&winter)color='#9ab9d1'
+   else if(!winter&&e<.22)color=e<.11?'#425550':'#81735a'
    dot(i,j,1,1,color)
   }
  }
@@ -70,6 +77,12 @@ function chunk(cx,cy){
   const x=u-cx*128,y=v-cy*128,r=hash(a+81,b),e=edge(u/16,v/16)
   if(coast(u/16-.5,v/16-.5)>-4.7)continue
   const path=Math.abs(v/16-trail(u/16))<.88&&Math.abs(u/16-78)<22
+  if(winter){
+   if(Math.abs(e)<.36&&r<.7){dot(x,y,6,3,'#8faac1');dot(x,y-1,5,3,'#fafdff')}
+   else if(path&&r<.12)dot(x,y,3,1,'#98b3cb')
+   else if(!path&&r<.15)dot(x,y,4,1,'#ffffff')
+   continue
+  }
   if(Math.abs(e)<.37&&r<.8||e<-.4&&e>-1.55&&r<.13||path&&r<.19){
    let w=path?2:e<-.4?4:3+Math.floor(r*6)
    dot(x,y,w,2,path?'#b27d51':e<-.4?'#216e73':'#4c5551')

@@ -4,11 +4,12 @@ const islandFrames=[[30,58,368,345],[438,39,380,369],[878,32,309,381],[29,463,37
 const islandCache=new Map()
 function islandSprite(id,x,y,w,h,flip=false){
  if(!islandSheet.naturalWidth)return
- const key=[id,w,h].join('/')
+ const key=[visualSeason(),id,w,h].join('/')
  let pic=islandCache.get(key)
  if(!pic){
   pic=document.createElement('canvas');pic.width=w;pic.height=h
   const q=pic.getContext('2d');q.imageSmoothingEnabled=false
+  if(visualSeason()===3&&id!==4)q.filter='grayscale(.92) brightness(1.55) sepia(.24) hue-rotate(160deg)'
   q.drawImage(islandSheet,...islandFrames[id],0,0,w,h)
   islandCache.set(key,pic)
  }
@@ -73,7 +74,7 @@ function islandMap(){
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
   const l=land(x,y),h=cliff(x,y)
   if(l==='海')continue
-  const color=s.tiles[x+','+y]?brown:h==='石阶'?'#ffdb82':h==='山崖'?'#766759':h==='瀑布'?'#bcffff':l==='溪'?sea:l==='沙'?cream:y<31?'#447058':green
+  const color=s.tiles[x+','+y]?brown:h==='石阶'?'#ffdb82':h==='山崖'?'#766759':h==='瀑布'?'#bcffff':l==='溪'?sea:visualSeason()===3?'#e4f3ff':l==='沙'?cream:y<31?'#447058':green
   rect(144+x*1.5,8+y*1.5,2,2,color)
  }
  g.save();g.font='bold 10px sans-serif';g.textAlign='center'

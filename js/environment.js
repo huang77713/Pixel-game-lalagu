@@ -58,6 +58,7 @@ function cottage(x,y,time,props){
   const tx=72+Math.floor(dx/16)
   if(!tile(tx,95))props.push({group,name,x:x+dx,y:y+dy,w})
  }
+ if(visualSeason()===3)return
  put('buildings','steps',3,2,24)
  put('buildings','barrel',-44,2,14)
  put('buildings','logs',37,2,16)
@@ -85,6 +86,10 @@ function deck(x,y,a,b,bridges,lights){
   rect(u,b,3,15,r>.5?'#c18754':'#d69a61')
   rect(u,b+1,1,12,'#e5b37b')
   rect(u+2,b+Math.floor(r*9),1,4,'#905130')
+  if(visualSeason()===3){
+   rect(u,b,4,Math.round(2+r*3),'#e7f5ff')
+   rect(u,b+13,4,3,'#c7def3')
+  }
   for(const k of [2,13])rect(u+1,b+k,1,1,'#664132')
  }
 }
@@ -94,5 +99,9 @@ function railing(a,b,lamp,ctx=g){
  plank(a,b-5,16,1,'#b07142')
  plank(a+6,b-10,5,12,'#573120');plank(a+7,b-9,3,10,'#9b5833')
  plank(a+6,b-10,5,2,'#ffcf89');plank(a+7,b-6,2,2,'#554537')
+ if(visualSeason()===3){
+  plank(a,b-7,16,2,'#d3e6fd');plank(a,b-7,16,1,'#ffffff')
+  plank(a+5,b-11,7,3,'#d3e6fd');plank(a+6,b-12,5,2,'#ffffff')
+ }
  if(lamp)detail('bridge','lantern',10+a,b+1,16,false,ctx)
 }
